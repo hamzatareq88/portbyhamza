@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web Developer — hmza</title>
+  <meta name="description" content="Mobile-first portfolio with full-screen hero, blur-on-scroll background and glass cards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Montserrat', 'ui-sans-serif', 'system-ui']
+          },
+          colors: {
+            brand: {
+              500: '#ef4444',
+              600: '#dc2626'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #0b0b0b; }
+    ::-webkit-scrollbar { width: 0; height: 0; }
+  </style>
+</head>
+<body class="font-sans text-white">
+  <!-- Navbar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-black/50 backdrop-blur-xl border-b border-white/10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      
+      <!-- Logo -->
+      <div class="flex items-center">
+        <a href="#" class="text-xl font-extrabold tracking-wide text-white hover:text-brand-500 transition">
+          Hamza.
+        </a>
+      </div>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#about" class="text-white/80 hover:text-white transition">About</a>
+        <a href="#skills" class="text-white/80 hover:text-white transition">Skills</a>
+        <a href="#projects" class="text-white/80 hover:text-white transition">Projects</a>
+        <a href="#contact" class="text-white/80 hover:text-white transition">Contact</a>
+        <a href="#resume" class="px-4 py-2 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 hover:opacity-90 transition font-semibold">Resume</a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <div class="md:hidden flex items-center">
+        <button id="menu-btn" class="text-white focus:outline-none">
+          <svg id="menu-open" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menu-close" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-black/90 backdrop-blur-xl border-t border-white/10">
+    <div class="px-4 py-6 flex flex-col space-y-4 text-center">
+      <a href="#about" class="text-white/80 hover:text-white transition">About</a>
+      <a href="#skills" class="text-white/80 hover:text-white transition">Skills</a>
+      <a href="#projects" class="text-white/80 hover:text-white transition">Projects</a>
+      <a href="#contact" class="text-white/80 hover:text-white transition">Contact</a>
+      <a href="#resume" class="px-4 py-2 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 hover:opacity-90 transition font-semibold">Resume</a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const menuBtn = document.getElementById('menu-btn');
+  const menuOpen = document.getElementById('menu-open');
+  const menuClose = document.getElementById('menu-close');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+    menuOpen.classList.toggle('hidden');
+    menuClose.classList.toggle('hidden');
+  });
+</script>
+
+  <!-- Background -->
+  <div id="bg" class="fixed inset-0 -z-10 bg-center bg-cover transition-all duration-700"
+       style="background-image:url('https://i.pinimg.com/736x/39/ca/7b/39ca7b1b42b39a0ce1f11b395ca5ba11.jpg');"></div>
+
+  <!-- Dark overlay for readability -->
+  <div id="overlay" class="fixed inset-0 -z-10 bg-black/60 transition-opacity duration-700"></div>
+
+  <!-- Hero -->
+<header class="relative h-screen flex flex-col items-center justify-start md:justify-center text-center px-6 pt-64 md:pt-0">
+
+
+
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-wide drop-shadow-md">
+      Hamza Tariq
+    </h1>
+    
+    <h5 class="mt-4 max-w-sm sm:max-w-md md:max-w-lg text-white/80 text-sm sm:text-base">
+      Aspiring web developer,designer & creative learner
+    </h5>
+
+    <!-- Scroll cue -->
+    <a href="#content" class="absolute bottom-6 inline-flex flex-col items-center gap-1 text-white/70">
+      <span class="text-xs">Scroll</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6 animate-bounce" fill="currentColor"><path d="M12 16a1 1 0 0 1-.7-.29l-6-6a1 1 0 1 1 1.4-1.42L12 13.59l5.3-5.3a1 1 0 0 1 1.4 1.42l-6 6A1 1 0 0 1 12 16Z"/></svg>
+    </a>
+  </header>
+
+  <!-- Content -->
+  <main id="content" class="relative z-10 px-4 sm:px-6 pb-16 -mt-6">
+  <section class="max-w-5xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+    <!-- About Me -->
+    <article
+      class="group relative backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6 shadow-lg hover:shadow-2xl hover:shadow-red-500/20 transition duration-500 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-red-500/10 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+      <h2 class="text-xl font-extrabold mb-3 flex items-center gap-2">
+        <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24">
+          <path d="M5 13l4 4L19 7"></path>
+        </svg>
+        About Me
+      </h2>
+      <p class="text-white/80 leading-relaxed">
+        I'm a beginner web developer passionate about creating modern, responsive and cinematic websites.
+        Always learning and improving my craft.
+      </p>
+    </article>
+
+    <!-- Skills -->
+    <article
+      class="group relative backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6 shadow-lg hover:shadow-2xl hover:shadow-red-500/20 transition duration-500 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-red-500/10 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+      <h2 class="text-xl font-extrabold mb-3 flex items-center gap-2">
+        <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24">
+          <path d="M12 20h9"></path>
+          <path d="M12 4H3"></path>
+          <path d="M12 12h9"></path>
+          <path d="M12 8H3"></path>
+          <path d="M12 16H3"></path>
+        </svg>
+        Skills
+      </h2>
+      <ul class="grid grid-cols-2 gap-3 text-white/80">
+        <li class="bg-white/5 rounded-lg px-3 py-2 text-center hover:bg-red-500/20 transition">HTML</li>
+        <li class="bg-white/5 rounded-lg px-3 py-2 text-center hover:bg-red-500/20 transition">CSS</li>
+        <li class="bg-white/5 rounded-lg px-3 py-2 text-center hover:bg-red-500/20 transition">JavaScript</li>
+        <li class="bg-white/5 rounded-lg px-3 py-2 text-center hover:bg-red-500/20 transition">React</li>
+        <li class="bg-white/5 rounded-lg px-3 py-2 text-center hover:bg-red-500/20 transition">Tailwind</li>
+        <li class="bg-white/5 rounded-lg px-3 py-2 text-center hover:bg-red-500/20 transition">Figma</li>
+      </ul>
+    </article>
+
+    <!-- Projects -->
+    <article
+      class="group relative backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6 shadow-lg hover:shadow-2xl hover:shadow-red-500/20 transition duration-500 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-red-500/10 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+      <h2 class="text-xl font-extrabold mb-3 flex items-center gap-2">
+        <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24">
+          <path d="M3 7h18M3 12h18M3 17h18"></path>
+        </svg>
+        Projects
+      </h2>
+      <div class="space-y-4">
+        <div
+          class="flex justify-between items-center bg-white/5 px-4 py-3 rounded-lg hover:bg-red-500/20 transition">
+          <span>Portfolio — Dark Theme</span>
+          <a class="text-sm font-semibold text-red-400 hover:underline" href="#">View</a>
+        </div>
+        <div
+          class="flex justify-between items-center bg-white/5 px-4 py-3 rounded-lg hover:bg-red-500/20 transition">
+          <span>Landing Page — Glass</span>
+          <a class="text-sm font-semibold text-red-400 hover:underline" href="#">View</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Contact -->
+    <article
+      class="group relative sm:col-span-2 lg:col-span-3 backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6 shadow-lg hover:shadow-2xl hover:shadow-red-500/20 transition duration-500 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-red-500/10 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+      <h2 class="text-xl font-extrabold mb-3 flex items-center gap-2">
+        <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24">
+          <path d="M21 15a2 2 0 0 1-2 2H5l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        Contact
+      </h2>
+      <form class="space-y-3">
+        <input
+          class="w-full rounded-xl bg-white/10 border border-white/20 p-3 placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-red-400/50"
+          placeholder="Your email" type="email" />
+        <textarea
+          class="w-full rounded-xl bg-white/10 border border-white/20 p-3 h-24 placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-red-400/50"
+          placeholder="Message"></textarea>
+        <button type="submit"
+          class="w-full rounded-xl py-3 font-semibold bg-gradient-to-r from-red-500 to-red-700 hover:scale-105 transform transition">
+          Send
+        </button>
+      </form>
+    </article>
+  </section>
+</main>
+<main id="content" class="relative z-10 px-6 sm:px-10 pb-20 -mt-8">
+
+  <!-- Glowing particles background -->
+  <div class="absolute inset-0 -z-10 overflow-hidden">
+    <div class="w-[200%] h-[200%] animate-spin-slow bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.15),transparent_60%)]"></div>
+  </div>
+
+  <section class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+
+    <!-- Reusable Card -->
+    <article
+      class="group relative backdrop-blur-2xl bg-white/10 border border-white/20 rounded-3xl p-7 shadow-lg hover:shadow-red-500/30 transition duration-700 overflow-hidden [transform-style:preserve-3d] hover:[transform:rotateY(8deg)_rotateX(8deg)]">
+      
+      <!-- Animated Border -->
+      <div
+        class="absolute inset-0 rounded-3xl border-2 border-transparent bg-gradient-to-r from-red-500 via-transparent to-red-700 bg-[length:300%_300%] animate-gradient-x opacity-70 group-hover:opacity-100">
+      </div>
+
+      <!-- Content -->
+      <div class="relative z-10">
+        <h2 class="text-2xl font-extrabold mb-4 flex items-center gap-3">
+          <svg class="w-7 h-7 text-red-400 drop-shadow-glow" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path d="M5 13l4 4L19 7"></path>
+          </svg>
+          About Me
+        </h2>
+        <p class="text-white/80 leading-relaxed">
+          I'm a beginner web developer passionate about creating futuristic, responsive and cinematic websites.
+          Exploring new tech daily to level up my skills.
+        </p>
+      </div>
+    </article>
+
+    <!-- Skills -->
+    <article
+      class="group relative backdrop-blur-2xl bg-white/10 border border-white/20 rounded-3xl p-7 shadow-lg hover:shadow-red-500/30 transition duration-700 overflow-hidden [transform-style:preserve-3d] hover:[transform:rotateY(-8deg)_rotateX(8deg)]">
+      <div
+        class="absolute inset-0 rounded-3xl border-2 border-transparent bg-gradient-to-r from-red-700 via-transparent to-red-500 bg-[length:300%_300%] animate-gradient-x opacity-70 group-hover:opacity-100">
+      </div>
+      <div class="relative z-10">
+        <h2 class="text-2xl font-extrabold mb-4 flex items-center gap-3">
+          <svg class="w-7 h-7 text-red-400 drop-shadow-glow" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path d="M12 20h9M12 4H3M12 12h9M12 8H3M12 16H3"></path>
+          </svg>
+          Skills
+        </h2>
+        <ul class="flex flex-wrap gap-3">
+          <li class="px-4 py-2 rounded-xl bg-gradient-to-r from-red-500/30 to-red-700/30 border border-red-500/40 hover:scale-110 transform transition">HTML</li>
+          <li class="px-4 py-2 rounded-xl bg-gradient-to-r from-red-500/30 to-red-700/30 border border-red-500/40 hover:scale-110 transform transition">CSS</li>
+          <li class="px-4 py-2 rounded-xl bg-gradient-to-r from-red-500/30 to-red-700/30 border border-red-500/40 hover:scale-110 transform transition">JavaScript</li>
+          <li class="px-4 py-2 rounded-xl bg-gradient-to-r from-red-500/30 to-red-700/30 border border-red-500/40 hover:scale-110 transform transition">React</li>
+          <li class="px-4 py-2 rounded-xl bg-gradient-to-r from-red-500/30 to-red-700/30 border border-red-500/40 hover:scale-110 transform transition">Tailwind</li>
+          <li class="px-4 py-2 rounded-xl bg-gradient-to-r from-red-500/30 to-red-700/30 border border-red-500/40 hover:scale-110 transform transition">Figma</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Projects -->
+    <article
+      class="group relative backdrop-blur-2xl bg-white/10 border border-white/20 rounded-3xl p-7 shadow-lg hover:shadow-red-500/30 transition duration-700 overflow-hidden [transform-style:preserve-3d] hover:[transform:rotateY(8deg)_rotateX(-8deg)]">
+      <div
+        class="absolute inset-0 rounded-3xl border-2 border-transparent bg-gradient-to-r from-red-500 via-transparent to-red-700 bg-[length:300%_300%] animate-gradient-x opacity-70 group-hover:opacity-100">
+      </div>
+      <div class="relative z-10">
+        <h2 class="text-2xl font-extrabold mb-4 flex items-center gap-3">
+          <svg class="w-7 h-7 text-red-400 drop-shadow-glow" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path d="M3 7h18M3 12h18M3 17h18"></path>
+          </svg>
+          Projects
+        </h2>
+        <div class="space-y-4">
+          <div class="bg-white/10 border border-red-500/30 rounded-xl p-4 hover:scale-105 transition flex justify-between items-center">
+            <span>Portfolio — Dark Theme</span>
+            <a href="#" class="text-red-400 hover:underline">View</a>
+          </div>
+          <div class="bg-white/10 border border-red-500/30 rounded-xl p-4 hover:scale-105 transition flex justify-between items-center">
+            <span>Landing Page — Glass</span>
+            <a href="#" class="text-red-400 hover:underline">View</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Contact -->
+    <article
+      class="group relative sm:col-span-2 lg:col-span-3 backdrop-blur-2xl bg-white/10 border border-white/20 rounded-3xl p-7 shadow-lg hover:shadow-red-500/30 transition duration-700 overflow-hidden">
+      <div
+        class="absolute inset-0 rounded-3xl border-2 border-transparent bg-gradient-to-r from-red-700 via-transparent to-red-500 bg-[length:300%_300%] animate-gradient-x opacity-70 group-hover:opacity-100">
+      </div>
+      <div class="relative z-10">
+        <h2 class="text-2xl font-extrabold mb-4 flex items-center gap-3">
+          <svg class="w-7 h-7 text-red-400 drop-shadow-glow" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path d="M21 15a2 2 0 0 1-2 2H5l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          Contact
+        </h2>
+        <form class="space-y-4">
+          <input type="email" placeholder="Your Email"
+            class="w-full rounded-xl bg-white/10 border border-white/20 p-3 placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-red-400/60" />
+          <textarea placeholder="Message"
+            class="w-full rounded-xl bg-white/10 border border-white/20 p-3 h-28 placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-red-400/60"></textarea>
+          <button
+            class="w-full py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-red-500 to-red-700 hover:scale-105 transition transform">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<!-- Extra animations -->
+<style>
+  @keyframes gradient-x {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .animate-gradient-x {
+    animation: gradient-x 6s ease infinite;
+  }
+  .animate-spin-slow {
+    animation: spin 40s linear infinite;
+  }
+  .drop-shadow-glow {
+    filter: drop-shadow(0 0 8px rgba(239,68,68,0.8));
+  }
+</style>
+
+
+  <footer class="text-center text-white/50 text-xs sm:text-sm pb-6">© <span id="y"></span> Your Name</footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    const bg = document.getElementById('bg');
+    const overlay = document.getElementById('overlay');
+    const toggleBlur = () => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      if (y > 24) {
+        bg.classList.add('blur-md', 'scale-105');
+        overlay.classList.remove('bg-black/60');
+        overlay.classList.add('bg-black/70');
+      } else {
+        bg.classList.remove('blur-md', 'scale-105');
+        overlay.classList.remove('bg-black/70');
+        overlay.classList.add('bg-black/60');
+      }
+    };
+    toggleBlur();
+    window.addEventListener('scroll', toggleBlur, { passive: true });
+  </script>
+</body>
+</html>                              
